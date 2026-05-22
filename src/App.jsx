@@ -1,0 +1,61 @@
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+import Root from "./components/Root";
+import Login from "./pages/auth/Login";
+import { ToastContainer } from "react-toastify";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import Product from "./features/admin/Product";
+import Categories from "./features/admin/Categories";
+import Orders from "./features/admin/Orders";
+import Users from "./features/admin/Users";
+import Profile from "./features/admin/Profile";
+import Suppliers from "./features/admin/Suppliers";
+import EditCategory from "./features/admin/EditCategory";
+import Dashboard from "./pages/Dashboard";
+import CustomerProducts from "./features/customer/CustomerProducts";
+
+const App = () => {
+  return (
+    <div>
+      <Routes>
+        <Route path="/" element={<Root />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute requiredRole={["admin"]}>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<>Admit stats</>} />
+          <Route path="products" element={<Product />} />
+          <Route path="categories" element={<Categories />} />
+          <Route path="suppliers" element={<Suppliers />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="users" element={<Users />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="category/:categoryId" element={<EditCategory />} />
+        </Route>
+        <Route
+          path="/customer"
+          element={
+            <ProtectedRoute requiredRole={["customer"]}>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<>Customer Dashboard / Home Overview</>} />
+          <Route path="products" element={<CustomerProducts />} />
+          <Route path="orders" element={<>Orders View</>} />
+          <Route path="profile" element={<>Profile View</>} />
+        </Route>
+
+        <Route path="/login" element={<Login />} />
+        <Route path="/unauthorized" element={<>Unauthorized</>} />
+      </Routes>
+      <ToastContainer />
+    </div>
+  );
+};
+
+export default App;
