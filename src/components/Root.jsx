@@ -11,7 +11,7 @@ const Root = () => {
       if (user.role === "admin") {
         navigate("/admin");
       } else if (user.role === "customer") {
-        navigate("/customer/dashboard");
+        navigate("/customer");
       } else {
         navigate("/login");
       }

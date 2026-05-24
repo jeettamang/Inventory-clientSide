@@ -6,13 +6,15 @@ import { ToastContainer } from "react-toastify";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import Product from "./features/admin/Product";
 import Categories from "./features/admin/Categories";
-import Orders from "./features/admin/Orders";
 import Users from "./features/admin/Users";
 import Profile from "./features/admin/Profile";
 import Suppliers from "./features/admin/Suppliers";
 import EditCategory from "./features/admin/EditCategory";
 import Dashboard from "./pages/Dashboard";
 import CustomerProducts from "./features/customer/CustomerProducts";
+import Orders from "./features/customer/Orders";
+import CustomerProfile from "./features/customer/CustomerProfile";
+
 
 const App = () => {
   return (
@@ -46,8 +48,8 @@ const App = () => {
         >
           <Route index element={<>Customer Dashboard / Home Overview</>} />
           <Route path="products" element={<CustomerProducts />} />
-          <Route path="orders" element={<>Orders View</>} />
-          <Route path="profile" element={<>Profile View</>} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="profile" element={<CustomerProfile />} />
         </Route>
 
         <Route path="/login" element={<Login />} />
