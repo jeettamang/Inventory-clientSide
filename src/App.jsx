@@ -14,11 +14,19 @@ import Dashboard from "./pages/Dashboard";
 import CustomerProducts from "./features/customer/CustomerProducts";
 import Orders from "./features/customer/Orders";
 import CustomerProfile from "./features/customer/CustomerProfile";
-
+import Summary from "./features/admin/Summary";
+import CheckOutButton from "./payment/CheckOutButton";
+import Success from "./payment/Success";
+import Failure from "./payment/Failure";
+import Navbar from "./components/Navbar";
+import GetProducts from "./pages/products/GetProducts";
+import ProductDetails from "./pages/products/ProductDetails";
+import CartPage from "./pages/products/CartPage";
 
 const App = () => {
   return (
     <div>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Root />} />
         <Route
@@ -29,7 +37,7 @@ const App = () => {
             </ProtectedRoute>
           }
         >
-          <Route index element={<>Admit stats</>} />
+          <Route index element={<Summary />} />
           <Route path="products" element={<Product />} />
           <Route path="categories" element={<Categories />} />
           <Route path="suppliers" element={<Suppliers />} />
@@ -54,6 +62,15 @@ const App = () => {
 
         <Route path="/login" element={<Login />} />
         <Route path="/unauthorized" element={<>Unauthorized</>} />
+        <Route path="/payment" element={<CheckOutButton />} />
+        <Route path="/success" element={<Success />} />
+        <Route path="/failure" element={<Failure />} />
+        <Route path="/products" element={<GetProducts />} />
+        <Route
+          path="/products-detail/:productId"
+          element={<ProductDetails />}
+        />
+        <Route path="/cart" element={<CartPage />} />
       </Routes>
       <ToastContainer />
     </div>
